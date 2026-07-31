@@ -1,0 +1,169 @@
+:root {
+  --primary: #c1121f;
+  --primary-dark: #8c0f1a;
+  --accent: #ffb703;
+  --accent-dark: #d99500;
+  --bg: #fffaf0;
+  --card-bg: #ffffff;
+  --text: #241c1c;
+  --muted: #6b5d5d;
+  --border: #f0ddb8;
+  --danger: #8c0f1a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.site-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: 24px 20px;
+  text-align: center;
+  border-bottom: 5px solid var(--accent);
+}
+
+.site-header h1 {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.sous-titre { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+
+main {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.carte {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.carte h2 { margin-top: 0; font-size: 1.15rem; }
+
+.form-recherche, .form-reservation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-recherche .champ:nth-child(3) { grid-column: span 2; }
+.form-recherche button, .form-reservation .actions { grid-column: span 2; }
+
+.champ { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 0.85rem; color: var(--muted); }
+
+select, input[type="text"], input[type="tel"], input[type="date"], input[type="number"] {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover { background: var(--primary-dark); border-color: var(--accent); }
+button.secondaire { background: var(--muted); }
+
+.actions { display: flex; gap: 10px; }
+.actions button { flex: 1; }
+
+.liste-trajets { display: flex; flex-direction: column; gap: 10px; }
+
+.trajet-carte {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trajet-info { display: flex; flex-direction: column; gap: 2px; }
+.trajet-compagnie { font-weight: 600; }
+.trajet-details { color: var(--muted); font-size: 0.88rem; }
+.trajet-prix { font-weight: 700; color: var(--primary); font-size: 1.05rem; }
+.trajet-complet { color: var(--danger); font-size: 0.85rem; }
+
+.recap {
+  background: #fff6e0;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+#confirmation-contenu {
+  background: #fff6e0;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.reference {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+
+.form-verification {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.form-verification input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 6px; }
+
+.msg-erreur { color: var(--danger); font-size: 0.9rem; }
+
+.statut-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.statut-confirmee { background: #fff2cc; color: var(--accent-dark); }
+.statut-annulee { background: #f8d7da; color: var(--danger); }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 20px;
+}
+
+@media (max-width: 480px) {
+  .form-recherche, .form-reservation { grid-template-columns: 1fr; }
+  .form-recherche .champ:nth-child(3), .form-recherche button, .form-reservation .actions { grid-column: span 1; }
+}
